@@ -1,5 +1,7 @@
 # cascade-hunters-nfm
 
+[日本語版](README.ja.md)
+
 Solution for [Cascade Hunters](https://omniscale-ai.github.io/cascade-hunters), a challenge of the Machine Learning for Microscopy Hackathon 3: infer the twist angle θ, the dielectric constant ε and the tunnelling ratio w0/w1 of magic-angle graphene from STM cascade maps.
 
 A CNN turns a map into a feature vector, and a conditional [Normalizing Flow Map](https://arxiv.org/abs/2610.22711) turns the features into a posterior over the parameters.

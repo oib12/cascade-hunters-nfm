@@ -16,6 +16,7 @@ Skills: `cascade-task` (rules, scoring, data pitfalls), `nfm-d` (flow maths and 
 - Only `[tool.uv.sources]` in `pyproject.toml` says where the official repositories are, and only `data/__init__.py` says which dataset revision is used. No file contains an absolute path. `tests/test_repository.py` checks this.
 - Every default value lives in one config class. Other modules receive values and define no defaults of their own.
 - Analysis stays out of the package: one script per figure in `analysis/`.
+- `README.ja.md` is the Japanese translation of `README.md`. Change both together.
 
 ## Readable code
 

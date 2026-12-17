@@ -34,6 +34,14 @@ def test_official_repositories_are_located_only_in_pyproject():
         assert holders == {"pyproject.toml", "uv.lock"}
 
 
+def test_both_readmes_state_the_same_numbers():
+    number = re.compile(r"\d+(?:[.,]\d+)*")
+    english, japanese = (
+        set(number.findall((ROOT / name).read_text())) for name in ("README.md", "README.ja.md")
+    )
+    assert english == japanese
+
+
 def test_data_and_models_do_not_import_each_other():
     package = ROOT / "src" / "cascade_sol"
     for side, other_side in (("data", "models"), ("models", "data")):
