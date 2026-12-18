@@ -14,7 +14,7 @@ from cascade_sol.data.branches import (
 )
 from cascade_sol.data.sources import (
     CascadeMap,
-    load_computed_ipt,
+    load_computed,
     load_ipt,
     load_ordered_qmc,
     load_qmc,
@@ -77,7 +77,7 @@ def test_unevenly_computed_theories_become_evenly_spaced_maps():
 
 def test_computed_cascades_are_read_like_those_of_the_dataset():
     name = "th1.06_xi10_eps6"
-    computed = load_computed_ipt(ch.data_dir() / "theory" / "ipt" / f"{name}.npz")
+    computed = load_computed(ch.data_dir() / "theory" / "ipt" / f"{name}.npz")
     for computed_array, expected_array in zip(computed, load_ipt(name), strict=True):
         np.testing.assert_allclose(computed_array, expected_array, rtol=1e-5, atol=1e-3)
 

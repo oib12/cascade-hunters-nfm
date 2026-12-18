@@ -6,6 +6,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
+ALLOWED_IMPORTS = {"data": set(), "models": set(), "solver": {"data"}}
 
 
 def _published_files() -> dict[str, str]:
@@ -42,11 +43,12 @@ def test_both_readmes_state_the_same_numbers():
     assert english == japanese
 
 
-def test_data_and_models_do_not_import_each_other():
-    package = ROOT / "src" / "cascade_sol"
-    for side, other_side in (("data", "models"), ("models", "data")):
-        for file in (package / side).glob("*.py"):
-            assert f"cascade_sol.{other_side}" not in file.read_text(), file.name
+def test_packages_import_only_what_they_may():
+    for name, allowed in ALLOWED_IMPORTS.items():
+        forbidden = ALLOWED_IMPORTS.keys() - {name} - allowed
+        for file in (ROOT / "src" / "cascade_sol" / name).glob("*.py"):
+            imported = {other for other in forbidden if f"cascade_sol.{other}" in file.read_text()}
+            assert imported == set(), file.name
 
 
 def test_code_has_no_comments_and_no_docstrings():

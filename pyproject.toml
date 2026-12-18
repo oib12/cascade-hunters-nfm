@@ -8,8 +8,11 @@ dependencies = [
     "cascade-hunters",
     "huggingface-hub>=1.0",
     "matplotlib>=3.10",
+    "numba>=0.62",
     "numpy>=2.2",
     "pydantic>=2.11",
+    "scipy>=1.16",
+    "tbg-ipt",
     "threadpoolctl>=3.8.0",
     "torch==2.14.1",
     "tyro>=0.9",
@@ -17,7 +20,6 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8.4", "ruff>=0.14"]
-solver = ["tbg-ipt"]
 
 [tool.uv.sources]
 cascade-hunters = { git = "https://github.com/omniscale-ai/cascade-hunters", rev = "8939a6f1ddae4e637b2b1c8d1a9452294f72674d" }

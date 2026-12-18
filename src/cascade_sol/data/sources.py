@@ -5,10 +5,10 @@ import cascade_hunters as ch
 import numpy as np
 from cascade_hunters.forward import FAMILIES, Grid, TheoryCascade, make_pseudo, nuisance_off
 from cascade_hunters.io import gate_to_nu, mirrored
+from cascade_hunters.params import thf_params
 
 from cascade_sol.data.canonical import BIAS_MV, GATE_VOLTS_PER_ELECTRON
 
-QMC_EPS = 6.0
 QMC_FILES = {
     "11.6 K": "cascade_plot_2/aw_tot.dat",
     "11.6 K, 0.15 % strain": "cascade_plot_3/aw_tot.dat",
@@ -32,6 +32,10 @@ def swap_electrons_and_holes(source: CascadeMap) -> CascadeMap:
     )
 
 
+def load_model_parameters(theta: float, eps: float, w0w1: float) -> dict[str, float]:
+    return thf_params(theta, eps, w0w1)["thf"]
+
+
 def load_sample(dataset: str, panel: str) -> CascadeMap:
     measurement = ch.load_experiment(dataset, panel)
     return CascadeMap(
@@ -45,10 +49,11 @@ def load_ipt(name: str) -> CascadeMap:
     return _measure_without_noise(ch.load_theory(name))
 
 
-def load_computed_ipt(file: Path) -> CascadeMap:
+def load_computed(file: Path) -> CascadeMap:
     stored = np.load(file)
-    electron_side = TheoryCascade(stored["w"], stored["nu"], stored["A_f"], stored["A_c"])
-    return _measure_without_noise(mirrored(electron_side))
+    computed = TheoryCascade(stored["w"], stored["nu"], stored["A_f"], stored["A_c"])
+    has_electron_side_only = computed.nu.min().round(3) >= 0
+    return _measure_without_noise(mirrored(computed) if has_electron_side_only else computed)
 
 
 def load_qmc(variant: str) -> CascadeMap:

@@ -2,9 +2,11 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from run_qmc import load_result
 from run_solver import result_file
+from samples import SAMPLES
 
-from cascade_sol.config import BranchConfig
+from cascade_sol.config import BranchConfig, MaterialConfig
 from cascade_sol.data.branches import (
     arrival_filling,
     far_branch_motion_mev,
@@ -15,13 +17,7 @@ from cascade_sol.data.branches import (
     splitting_mev,
     upper_branch_mev,
 )
-from cascade_sol.data.sources import (
-    CascadeMap,
-    load_computed_ipt,
-    load_ipt,
-    load_qmc,
-    load_sample,
-)
+from cascade_sol.data.sources import CascadeMap, load_computed, load_ipt, load_qmc
 
 ANALYSIS_FOLDER = Path(__file__).parent
 CONFIG = BranchConfig()
@@ -32,16 +28,20 @@ IPT_WITH_QMC_PARAMETERS = "th1.06_xi10_eps6"
 
 def main() -> None:
     maps = {
-        "Wong 2020": load_sample("wong2020", "fig1c_low_res"),
-        "Oh 2021, same device": load_sample("oh2021", "fig1c"),
-        "Choi 2021": load_sample("choi2021natphys", "fig4a"),
-        "IPT fitted to Wong and Oh, ε = 7.4": load_computed_ipt(result_file(7.4)),
-        "QMC, ε = 6": load_qmc("11.6 K"),
-        "IPT fitted to Choi, ε = 11.6": load_computed_ipt(result_file(11.6)),
+        "Choi 2021": SAMPLES["Choi 2021"].load(),
+        "Wong 2020": SAMPLES["Wong 2020"].load(),
+        "Oh 2021, same device": SAMPLES["Oh 2021"].load(),
+        "IPT fitted to Wong and Oh, ε = 7.4": load_computed(result_file(7.4)),
+        "QMC, ε = 6": load_result(MaterialConfig()),
+        "QMC, ε = 6, 0.4 % strain": load_result(MaterialConfig(strain_percent=0.4)),
     }
-    for title, source in maps.items():
+    other_theories = {
+        "IPT fitted to Choi, ε = 11.6": load_computed(result_file(11.6)),
+        "IPT, ε = 6": load_ipt(IPT_WITH_QMC_PARAMETERS),
+        "QMC of the dataset, ε = 6": load_qmc("11.6 K"),
+    }
+    for title, source in (maps | other_theories).items():
         print_features(title, source)
-    print_features("IPT, ε = 6", load_ipt(IPT_WITH_QMC_PARAMETERS))
     draw_figure(maps)
 
 
@@ -49,7 +49,7 @@ def print_features(title: str, source: CascadeMap) -> None:
     windows = [
         f"{start:.2f} to {end:.2f}"
         for start, end in pinned_windows(source, CONFIG)
-        if 0 < start < end - NARROWEST_WINDOW and end < FULL_FILLING
+        if 0 < start < end - NARROWEST_WINDOW and end <= FULL_FILLING
     ]
     resets = [f"{filling:.2f}" for filling in reset_fillings(source, CONFIG) if 0.5 < filling < 3.9]
     print(f"{title}: splitting {splitting_mev(source, CONFIG):.0f} meV")

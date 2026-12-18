@@ -27,9 +27,10 @@ description: How to run training, data generation and other long jobs on this DG
 3. Every run writes `runs/<name>/` with its config, a copy of the code, `metrics.jsonl` and the weights. Do not edit `src/` while a queue of runs is waiting: each run imports the code when it starts.
 4. Choose between models by `nll` on the fresh validation maps, because the score saturates at 1. A `train_nll` far below `nll` means overfitting: add maps, not steps.
 
-## The solver
+## The solvers
 
-Ten of the 20 cores are fast (5-9 and 15-19). `taskset -c 5-9,15-19` keeps the 10 threads of `analysis/run_solver.py` on them: 4 minutes per cascade. The solver's own default of 16 threads, spread over both kinds of cores, takes twice as long.
+- IPT: ten of the 20 cores are fast (5-9 and 15-19). `taskset -c 5-9,15-19` keeps the 10 threads of `analysis/run_solver.py` on them: 4 minutes per cascade. The solver's own default of 16 threads, spread over both kinds of cores, takes twice as long.
+- QMC: `analysis/run_qmc.py` uses every core, about 11 minutes per cascade and 40 seconds per neutral point. `NUMBA_NUM_THREADS` leaves some cores free and does not change the result.
 
 ## How many maps
 

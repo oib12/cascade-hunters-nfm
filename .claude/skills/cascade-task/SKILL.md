@@ -41,12 +41,14 @@ Sending the form is the user's action.
 - Never quote the network for a real map. It is perfect on IPT maps, also without noise, but misreads the QMC reference, whose parameters are known, and contradicts itself on the two measurements of one device (`analysis/out_of_domain.py`).
 - Use the branch features of `cascade_sol/data/branches.py`, which read experiment and theory with one definition. Real maps need the sharpening: their background outshines the branches.
 - The QMC reference has theta 1.05, eps 6, w0/w1 0.8: its parameters in arXiv:2309.08529 (U 57.95, gamma -24.75, M 3.697 meV) are the grid's values there.
-- The splitting at zero filling measures eps: in IPT it changes by a factor of 2.4 over the grid's eps, 1.16 over w0/w1 and 1.04 over theta (`analysis/place_samples.py`). No robust feature fixes theta.
-- IPT gives twice the splitting of QMC at the same parameters, so an eps read off IPT is about twice too large. Its first two pinned windows are 0.3-0.6 electrons wide in the whole grid, against 0.75-0.88 in QMC: windows cannot place a sample.
-- No cascade is a full fit, neither on the grid nor at the fitted eps. In the experiments the first branch arrives later (0.64-0.84 against at most 0.40) and the branch across the gap stands still (1-4 meV against at least 11).
-- Strain in QMC moves both towards the experiments, but do not call it the explanation. In Extended Data Fig. 2 of arXiv:1912.06145 (digitised on 2026-12-17) the branch across the gap stands still at 0 % strain as well: at 9, 11 and 20-21 meV for 0, 0.1 and 0.2 %. Its energy is therefore not proportional to the strain either.
+- IPT gives twice the splitting of QMC at the same parameters. Its first two pinned windows are 0.3-0.6 electrons wide in the whole grid, against 0.75-0.88 in QMC: windows cannot place a sample. No robust feature fixes theta or w0/w1.
+- The grid lacks the parameter that sets the real maps apart: the distance between the two levels of the flat band, which strain opens (50.8 meV per 1 %). Two maps of one device correlate by 0.07, two maps of different devices with the same distance by 0.52.
+- The far branch is the inactive level and measures this distance. The idea that strain causes the still branch is from Crippa et al. (arXiv:2509.19436): credit them.
+- Do not say that strain explains everything. Wong 2020 needs 0.30 % instead of the stated 0.1 %, and in Extended Data Fig. 2 of arXiv:1912.06145 (digitised on 2026-12-17) the far branch lies at 9, 11 and 20-21 meV for 0, 0.1 and 0.2 %: 6 to 11 meV above the strain line.
+- Wong 2020 device B (`fig3a`) and Choi 2021 were measured on AB sites. The theory is for AA sites, and eps read off these maps comes out above 15.
+- The stated strains are relative strains between the layers, the same definition as `strain_percent` in the solver.
 
-## New cascades from the solver (measured on 2026-12-16)
+## New cascades from the IPT solver (measured on 2026-12-16)
 
 - `analysis/run_solver.py` repeats the procedure of the dataset: `sweep` with `--maxit 200`, then `fill` for the fillings that did not converge. With the default of 80 iterations, 6 of the 39 fillings of a known cascade fail.
 - At the end of a pinned window (near fillings 0.7, 1.8, 2 and 2.8) the model has two solutions, and the direction of the sweep or a mere rounding difference decides which one a run finds. A single filling that differs from the dataset by tens of percent is therefore no error: check the others.

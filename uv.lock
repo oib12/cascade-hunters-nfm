@@ -46,8 +46,11 @@ dependencies = [
     { name = "cascade-hunters" },
     { name = "huggingface-hub" },
     { name = "matplotlib" },
+    { name = "numba" },
     { name = "numpy" },
     { name = "pydantic" },
+    { name = "scipy" },
+    { name = "tbg-ipt" },
     { name = "threadpoolctl" },
     { name = "torch" },
     { name = "tyro" },
@@ -58,17 +61,17 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
-solver = [
-    { name = "tbg-ipt" },
-]
 
 [package.metadata]
 requires-dist = [
     { name = "cascade-hunters", git = "https://github.com/omniscale-ai/cascade-hunters?rev=8939a6f1ddae4e637b2b1c8d1a9452294f72674d" },
     { name = "huggingface-hub", specifier = ">=1.0" },
     { name = "matplotlib", specifier = ">=3.10" },
+    { name = "numba", specifier = ">=0.62" },
     { name = "numpy", specifier = ">=2.2" },
     { name = "pydantic", specifier = ">=2.11" },
+    { name = "scipy", specifier = ">=1.16" },
+    { name = "tbg-ipt", git = "https://github.com/omniscale-ai/tbg-ipt?rev=ea4a28b4cfeaff84fa19352f3bb5585b1ad4229a" },
     { name = "threadpoolctl", specifier = ">=3.8.0" },
     { name = "torch", specifier = "==2.14.1" },
     { name = "tyro", specifier = ">=0.9" },
@@ -79,7 +82,6 @@ dev = [
     { name = "pytest", specifier = ">=8.4" },
     { name = "ruff", specifier = ">=0.14" },
 ]
-solver = [{ name = "tbg-ipt", git = "https://github.com/omniscale-ai/tbg-ipt?rev=ea4a28b4cfeaff84fa19352f3bb5585b1ad4229a" }]
 
 [[package]]
 name = "click"

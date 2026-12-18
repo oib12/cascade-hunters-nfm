@@ -14,6 +14,7 @@ from cascade_sol.data.branches import (
 from cascade_sol.data.sources import CascadeMap
 
 HIGHEST_FAR_BRANCH_MEV = BranchConfig().far_branch_energies_mev[1]
+ENERGY_SMOOTHINGS_MEV = (1.5, 2, 3)
 WAYS_TO_READ = [
     BranchConfig(
         energy_smoothing_mev=smoothing,
@@ -22,7 +23,7 @@ WAYS_TO_READ = [
         far_branch_energies_mev=(lowest_far_branch, HIGHEST_FAR_BRANCH_MEV),
     )
     for smoothing, neutral_limit, tolerance, lowest_far_branch in product(
-        (1.5, 2, 3), (0.04, 0.08, 0.12), (4, 5, 6), (6, 8, 10)
+        ENERGY_SMOOTHINGS_MEV, (0.04, 0.08, 0.12), (4, 5, 6), (6, 8, 10)
     )
 ]
 
@@ -53,7 +54,10 @@ def read_features(maps: list[CascadeMap]) -> Features:
 
 
 def measure(feature: Callable[[CascadeMap, BranchConfig], float], maps: list[CascadeMap]) -> Range:
-    readings = [feature(source, config) for source in maps for config in WAYS_TO_READ]
+    return summarize([feature(source, config) for source in maps for config in WAYS_TO_READ])
+
+
+def summarize(readings: list[float]) -> Range:
     return Range(*np.quantile(readings, [0, 0.5, 1]))
 
 
